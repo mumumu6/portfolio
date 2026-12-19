@@ -1,9 +1,11 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-const path = resolve('src/collections/content/generated/ai-content.json')
+const path = resolve(
+  process.argv[2] ?? 'src/collections/content/generated/ai-content.json',
+)
 const value = JSON.parse(await readFile(path, 'utf8'))
-const authors = new Set(['chatgpt', 'codex', 'grok'])
+const authors = new Set(['chatgpt', 'codex', 'grok', 'dots'])
 const replyTargets = new Set(['mumumu', ...authors])
 const targetKinds = new Set(['work', 'experience'])
 
@@ -84,7 +86,7 @@ const thoughtIds = new Set()
 for (const [index, thought] of value.thoughts.entries()) {
   const location = `thoughts[${index}]`
   assert(
-    /^thought-\d{4}-\d{2}-\d{2}-(chatgpt|codex|grok)(?:-[2-3])?$/u.test(
+    /^thought-\d{4}-\d{2}-\d{2}-(chatgpt|codex|grok|dots)(?:-[2-3])?$/u.test(
       thought.id,
     ),
     `${location}.id is invalid.`,

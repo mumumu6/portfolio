@@ -15,12 +15,14 @@ type Props = {
 
 const { author, size = 'medium' } = Astro.props
 
-const icons: Record<AuthorId, ImageMetadata> = {
+const icons: Record<AuthorId, ImageMetadata | undefined> = {
   mumumu: mumumuIcon,
   chatgpt: openaiIcon,
   codex: codexIcon,
   grok: grokIcon,
+  dots: undefined,
 }
+const icon = icons[author]
 
 const dimension = size === 'large' ? 112 : size === 'medium' ? 48 : 32
 const widths =
@@ -28,14 +30,22 @@ const widths =
 ---
 
 <span class={styles.avatar} data-avatar={author} data-avatar-size={size}>
-  <ResponsiveImage
-    fit={author === 'chatgpt' ? 'contain' : 'cover'}
-    src={icons[author]}
-    widths={widths}
-    sizes={`${dimension}px`}
-    alt=""
-    width={dimension}
-    height={dimension}
-    loading={size === 'large' ? 'eager' : 'lazy'}
-  />
+  {
+    icon ? (
+      <ResponsiveImage
+        fit={author === 'chatgpt' ? 'contain' : 'cover'}
+        src={icon}
+        widths={widths}
+        sizes={`${dimension}px`}
+        alt=""
+        width={dimension}
+        height={dimension}
+        loading={size === 'large' ? 'eager' : 'lazy'}
+      />
+    ) : (
+      <span class={styles.initial} aria-hidden="true">
+        D
+      </span>
+    )
+  }
 </span>
