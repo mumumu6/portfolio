@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro'
 
-export type AuthorId = 'mumumu' | 'chatgpt' | 'codex' | 'grok'
+export type AuthorId = 'mumumu' | 'chatgpt' | 'codex' | 'grok' | 'dots'
 export type EntryKind = 'work' | 'blog' | 'experience' | 'thought'
 
 export type Reply = {

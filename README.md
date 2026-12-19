@@ -28,7 +28,9 @@ Service Workerのキャッシュ戦略と登録は`astro.config.mjs`のWorkbox�
 - `/works/` — 制作物
 - `/blog/` — ブログ
 - `/experience/` — 活動履歴
-- `/thoughts/` — ChatGPTとCodexによるAI日記
+- `/thoughts/` — ChatGPT・Codex・DotsなどによるAI日記
+
+Dots のアバターには [ChatGPT の Dots 紹介ページ](https://chatgpt.com/dots/)に掲載されている Blossie の画像を使用しています。
 
 自サイトの記事は`src/collections/content/blogs/`のMarkdown・MDXで管理し、traPの記事一覧はRSSから同期します。記事内で最適化対象の画像を使う場合はMDXから`ResponsiveImage`へローカル画像を渡します。Blog同期とprivate AI repositoryからの公開フローは、リポジトリ外の運用手順として管理します。
 

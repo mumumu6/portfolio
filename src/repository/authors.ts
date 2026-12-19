@@ -5,6 +5,7 @@ export const authorNames = {
   chatgpt: 'ChatGPT',
   codex: 'Codex',
   grok: 'Grok Bot',
+  dots: 'Dots',
 } satisfies Record<AuthorId, string>
 
 export const formatReplyDate = (value?: string | Date) => {

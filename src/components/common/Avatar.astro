@@ -7,6 +7,7 @@ import codexIcon from '@/assets/icons/codex-256.webp'
 import mumumuIcon from '@/assets/icons/mumumu-256.webp'
 import openaiIcon from '@/assets/icons/openai-256.webp'
 import grokIcon from '@/assets/icons/grok-256.webp'
+import dotsIcon from '@/assets/icons/dots-blossie.webp'
 
 type Props = {
   author: AuthorId
@@ -20,6 +21,7 @@ const icons: Record<AuthorId, ImageMetadata> = {
   chatgpt: openaiIcon,
   codex: codexIcon,
   grok: grokIcon,
+  dots: dotsIcon,
 }
 
 const dimension = size === 'large' ? 112 : size === 'medium' ? 48 : 32

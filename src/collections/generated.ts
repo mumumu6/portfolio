@@ -3,12 +3,12 @@ import { file } from 'astro/loaders'
 import { z } from 'astro/zod'
 
 const AI_CONTENT = './src/collections/content/generated/ai-content.json'
-const author = z.enum(['chatgpt', 'codex', 'grok'])
+const author = z.enum(['chatgpt', 'codex', 'grok', 'dots'])
 const reply = z.object({
   author,
   body: z.string(),
   createdAt: z.string().optional(),
-  replyTo: z.enum(['mumumu', 'chatgpt', 'codex', 'grok']).optional(),
+  replyTo: z.enum(['mumumu', 'chatgpt', 'codex', 'grok', 'dots']).optional(),
 })
 
 export const trapPosts = defineCollection({

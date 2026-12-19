@@ -292,6 +292,11 @@
   color: var(--grok);
 }
 
+[data-feed-entry][data-entry-author='dots'] .entry-author strong,
+[data-reply]:has([data-avatar='dots']) [data-reply-head] strong {
+  color: var(--dots);
+}
+
 .entry-title {
   max-width: 680px;
   margin: 8px 0 4px;
