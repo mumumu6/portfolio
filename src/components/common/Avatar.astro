@@ -7,6 +7,7 @@ import codexIcon from '@/assets/icons/codex-256.webp'
 import mumumuIcon from '@/assets/icons/mumumu-256.webp'
 import openaiIcon from '@/assets/icons/openai-256.webp'
 import grokIcon from '@/assets/icons/grok-256.webp'
+import dotsIcon from '@/assets/icons/dots-blossie.webp'
 
 type Props = {
   author: AuthorId
@@ -15,14 +16,13 @@ type Props = {
 
 const { author, size = 'medium' } = Astro.props
 
-const icons: Record<AuthorId, ImageMetadata | undefined> = {
+const icons: Record<AuthorId, ImageMetadata> = {
   mumumu: mumumuIcon,
   chatgpt: openaiIcon,
   codex: codexIcon,
   grok: grokIcon,
-  dots: undefined,
+  dots: dotsIcon,
 }
-const icon = icons[author]
 
 const dimension = size === 'large' ? 112 : size === 'medium' ? 48 : 32
 const widths =
@@ -30,22 +30,14 @@ const widths =
 ---
 
 <span class={styles.avatar} data-avatar={author} data-avatar-size={size}>
-  {
-    icon ? (
-      <ResponsiveImage
-        fit={author === 'chatgpt' ? 'contain' : 'cover'}
-        src={icon}
-        widths={widths}
-        sizes={`${dimension}px`}
-        alt=""
-        width={dimension}
-        height={dimension}
-        loading={size === 'large' ? 'eager' : 'lazy'}
-      />
-    ) : (
-      <span class={styles.initial} aria-hidden="true">
-        D
-      </span>
-    )
-  }
+  <ResponsiveImage
+    fit={author === 'chatgpt' ? 'contain' : 'cover'}
+    src={icons[author]}
+    widths={widths}
+    sizes={`${dimension}px`}
+    alt=""
+    width={dimension}
+    height={dimension}
+    loading={size === 'large' ? 'eager' : 'lazy'}
+  />
 </span>
