@@ -7,11 +7,18 @@ type Props = {
   href: string
   label?: string
   imageRatio?: number
+  optimizeImage?: boolean
 }
 
-const { href, label, imageRatio } = Astro.props
+const { href, label, imageRatio, optimizeImage = true } = Astro.props
 const url = new URL(href)
 const ogp = await getOgp(href)
+const imageUrl = ogp.image ? new URL(ogp.image) : undefined
+const image =
+  optimizeImage ||
+  (imageUrl?.protocol === 'https:' && imageUrl.origin === url.origin)
+    ? ogp.image
+    : undefined
 const title = ogp.title ?? label ?? url.hostname
 const host = ogp.siteName ?? url.hostname
 const resolvedImageRatio =
@@ -29,7 +36,7 @@ const optimizedImageHeight = Math.round(
   class:list={[
     styles.externalCardLink,
     styles.linkPreviewCard,
-    ogp.image && styles.linkPreviewCardWithImage,
+    image && styles.linkPreviewCardWithImage,
   ]}
   style={
     resolvedImageRatio ? `--link-image-ratio: ${resolvedImageRatio}` : undefined
@@ -38,20 +45,33 @@ const optimizedImageHeight = Math.round(
   target="_blank"
   rel="noopener noreferrer"
 >
-  {ogp.image && (
+  {image && (
     <span class={styles.linkPreviewCardThumbnail} aria-hidden="true">
-      <ResponsiveImage
-        fit="contain"
-        src={ogp.image}
-        alt=""
-        width={optimizedImageWidth}
-        height={optimizedImageHeight}
-        widths={[optimizedImageWidth]}
-        sizes={`${optimizedImageWidth}px`}
-        quality="low"
-        loading="lazy"
-        className={styles.linkPreviewCardImage}
-      />
+      {optimizeImage ? (
+        <ResponsiveImage
+          fit="contain"
+          src={image}
+          alt=""
+          width={optimizedImageWidth}
+          height={optimizedImageHeight}
+          widths={[optimizedImageWidth]}
+          sizes={`${optimizedImageWidth}px`}
+          quality="low"
+          loading="lazy"
+          className={styles.linkPreviewCardImage}
+        />
+      ) : (
+        <img
+          class={styles.linkPreviewCardImage}
+          src={image}
+          alt=""
+          width={optimizedImageWidth}
+          height={optimizedImageHeight}
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      )}
     </span>
   )}
   <span class={styles.linkPreviewCardBody}>
